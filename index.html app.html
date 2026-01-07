@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BENEFIT WEBSITE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  margin:0;
+  font-family: Arial;
+  background:#eef2f7;
+}
+header{
+  background:#0a4cff;
+  color:white;
+  padding:15px;
+  text-align:center;
+}
+nav{
+  background:#083aa0;
+  display:flex;
+  justify-content:center;
+}
+nav button{
+  background:none;
+  border:none;
+  color:white;
+  padding:15px 25px;
+  font-size:16px;
+  cursor:pointer;
+}
+nav button:hover{
+  background:#062c7a;
+}
+.section{
+  display:none;
+  padding:20px;
+}
+.active{
+  display:block;
+}
+.card{
+  background:white;
+  max-width:500px;
+  margin:auto;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+input,button{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+}
+button{
+  background:#0a4cff;
+  color:white;
+  border:none;
+  border-radius:5px;
+}
+button:hover{
+  background:#083aa0;
+}
+h2{
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>BENEFIT WEBSITE</h1>
+<p>Official Benefit Registration Portal</p>
+</header>
+
+<nav>
+<button onclick="show('login')">Login</button>
+<button onclick="show('signup')">Register</button>
+</nav>
+
+<!-- LOGIN -->
+<div id="login" class="section active">
+<div class="card">
+<h2>Login</h2>
+
+<input id="loginEmail" type="email" placeholder="Email">
+<input id="loginPassword" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p style="text-align:center">
+Don't have an account? Click <b>Register</b> above.
+</p>
+</div>
+</div>
+
+<!-- SIGNUP -->
+<div id="signup" class="section">
+<div class="card">
+<h2>Benefit Registration</h2>
+
+<input id="name" placeholder="Full Name">
+<input id="dob" type="date">
+
+<input id="state" placeholder="State">
+<input id="city" placeholder="City">
+<input id="zip" placeholder="Zip Code">
+<input id="address" placeholder="Address">
+
+<input id="nid" placeholder="National ID (Last 4 digits)">
+<input id="phone" placeholder="Phone Number">
+
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<input id="confirmPassword" type="password" placeholder="Confirm Password">
+
+<button onclick="signup()">Submit Application</button>
+</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+<script src="app.js"></script>
+
+<script>
+function show(id){
+  document.getElementById("login").classList.remove("active");
+  document.getElementById("signup").classList.remove("active");
+  document.getElementById(id).classList.add("active");
+}
+</script>
+
+</body>
+</html>
